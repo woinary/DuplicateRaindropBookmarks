@@ -1,0 +1,11 @@
+id,title,note,excerpt,url,folder,tags,created,cover,highlights,favorite
+1001,Example Site (duplicate),,,"https://example.com",Unsorted,"Tech",2024-06-01T00:00:00.000Z,,,false
+1002,Example Site,,,"https://example.com",Unsorted,"Tech",2024-01-01T00:00:00.000Z,,,false
+1003,Unique Entry,,,"https://unique.example.com",Unsorted,"Other",2024-04-01T00:00:00.000Z,,,false
+1004,Case Diff URL (lowercase),,,"https://example.com/page",Unsorted,"Tech",2024-03-01T00:00:00.000Z,,,false
+1005,Triple Dup A,,,"https://triple.example.com",FolderA,"Tag1",2024-01-15T00:00:00.000Z,,,false
+1006,Case Diff URL,,,"https://Example.COM/page",Unsorted,"Tech",2024-02-01T00:00:00.000Z,,,false
+1007,Triple Dup B,,,"https://triple.example.com",FolderB,"Tag2",2024-02-15T00:00:00.000Z,,,false
+1008,Percent Encoded (uppercase),,,"https://example.com/%E3%81%82",Unsorted,"Tag4",2024-05-01T00:00:00.000Z,,,false
+1009,Percent Encoded (lowercase),,,"https://example.com/%e3%81%82",Unsorted,"Tag4",2024-05-02T00:00:00.000Z,,,false
+1010,Triple Dup C,,,"https://triple.example.com",FolderC,"Tag3",2024-03-15T00:00:00.000Z,,,false

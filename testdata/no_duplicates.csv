@@ -1,0 +1,4 @@
+id,title,note,excerpt,url,folder,tags,created,cover,highlights,favorite
+2001,Site Alpha,,,"https://alpha.example.com",FolderA,"TagA",2024-01-01T00:00:00.000Z,,,false
+2002,Site Beta,,,"https://beta.example.com",FolderB,"TagB",2024-02-01T00:00:00.000Z,,,false
+2003,Site Gamma,,,"https://gamma.example.com",FolderC,"TagC",2024-03-01T00:00:00.000Z,,,false
