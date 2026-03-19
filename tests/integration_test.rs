@@ -21,6 +21,7 @@ fn test_no_args_exits_with_error() {
         !output.status.success(),
         "missing args should exit with error"
     );
+    assert_eq!(output.status.code(), Some(2), "missing args should exit with code 2");
 }
 
 // Wrong file name → exits with error
@@ -31,6 +32,7 @@ fn test_nonexistent_file_exits_with_error() {
         !output.status.success(),
         "nonexistent file should exit with error"
     );
+    assert_eq!(output.status.code(), Some(2), "nonexistent file should exit with code 2");
 }
 
 // Empty file → exits with error
@@ -42,6 +44,7 @@ fn test_empty_file_exits_with_error() {
         !output.status.success(),
         "empty file should exit with error"
     );
+    assert_eq!(output.status.code(), Some(2), "empty file should exit with code 2");
 }
 
 // Wrong CSV format → exits with error
@@ -54,6 +57,7 @@ fn test_invalid_csv_format_exits_with_error() {
         !output.status.success(),
         "invalid CSV format should exit with error"
     );
+    assert_eq!(output.status.code(), Some(2), "invalid CSV format should exit with code 2");
 }
 
 // Header-only CSV (no data rows) → exits successfully with no stdout output
@@ -67,6 +71,7 @@ fn test_header_only_csv_exits_with_no_duplicates() {
         output.status.success(),
         "header-only CSV should exit successfully"
     );
+    assert_eq!(output.status.code(), Some(0), "no duplicates should exit with code 0");
     let stdout = String::from_utf8_lossy(&output.stdout);
     assert!(
         stdout.is_empty(),
@@ -84,6 +89,7 @@ fn test_no_duplicates_exits_success_with_no_output() {
         output.status.success(),
         "no duplicates should still exit OK"
     );
+    assert_eq!(output.status.code(), Some(0), "no duplicates should exit with code 0");
     let stdout = String::from_utf8_lossy(&output.stdout);
     assert!(
         stdout.is_empty(),
@@ -105,11 +111,12 @@ fn test_no_duplicates_stderr_message() {
     );
 }
 
-// Duplicates present → stderr shows "Duplicate entries: N"
+// Duplicates present → exits with code 1 and stderr shows "Duplicate entries: N"
 #[test]
 fn test_duplicates_stderr_shows_count() {
     let path = manifest_path(TESTDATA_WITH_DUPS);
     let output = bin().arg(&path).output().unwrap();
+    assert_eq!(output.status.code(), Some(1), "duplicates found should exit with code 1");
     let stderr = String::from_utf8_lossy(&output.stderr);
     assert!(
         stderr.contains("Duplicate entries: 9"),
@@ -215,7 +222,7 @@ fn test_output_has_separators_between_groups() {
     );
 }
 
-// --output writes results to a file
+// --output writes results to a file; exits with code 1 when duplicates found
 #[test]
 fn test_output_to_file() {
     let input = manifest_path(TESTDATA_WITH_DUPS);
@@ -228,7 +235,7 @@ fn test_output_to_file() {
         .status()
         .unwrap();
 
-    assert!(status.success());
+    assert_eq!(status.code(), Some(1), "duplicates found should exit with code 1");
     let content = std::fs::read_to_string(out.path()).unwrap();
     assert!(content.contains("id,title,url,created,folder,tags"));
     assert!(content.contains("https://example.com"));

@@ -2,12 +2,18 @@
 //!
 //! Parses command-line arguments, loads the input CSV, finds duplicate URLs,
 //! and writes the results to stdout or a file.
+//!
+//! Exit codes:
+//! - 0: No duplicates found
+//! - 1: Duplicates found
+//! - 2: Error (invalid file, wrong format, etc.)
 
 use anyhow::Result;
 use clap::Parser;
 use dup_raindrop::{duplicate_detector, output_csv, raindrop_csv};
 use output_csv::OutputDest;
 use std::path::PathBuf;
+use std::process;
 
 /// Command-line arguments.
 #[derive(Parser)]
@@ -29,7 +35,7 @@ struct Cli {
     no_separator: bool,
 }
 
-fn main() -> Result<()> {
+fn run() -> Result<()> {
     let cli = Cli::parse();
 
     let records = raindrop_csv::load_records(&cli.input)?;
@@ -52,5 +58,12 @@ fn main() -> Result<()> {
 
     output_csv::write_csv(&groups, dest, use_separator)?;
 
-    Ok(())
+    process::exit(1);
+}
+
+fn main() {
+    if let Err(e) = run() {
+        eprintln!("Error: {e:#}");
+        process::exit(2);
+    }
 }
