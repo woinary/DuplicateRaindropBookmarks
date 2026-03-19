@@ -47,7 +47,7 @@ fn run() -> Result<()> {
     }
 
     let total: usize = groups.iter().map(|g| g.len()).sum();
-    eprintln!("Duplicate entries: {}", total);
+    eprintln!("Duplicate entries: {} ({} groups)", total, groups.len());
 
     let use_separator = cli.output.is_none() && !cli.no_separator;
 

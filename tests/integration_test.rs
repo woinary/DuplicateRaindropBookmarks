@@ -111,7 +111,7 @@ fn test_no_duplicates_stderr_message() {
     );
 }
 
-// Duplicates present → exits with code 1 and stderr shows "Duplicate entries: N"
+// Duplicates present → exits with code 1 and stderr shows "Duplicate entries: N (M groups)"
 #[test]
 fn test_duplicates_stderr_shows_count() {
     let path = manifest_path(TESTDATA_WITH_DUPS);
@@ -119,8 +119,8 @@ fn test_duplicates_stderr_shows_count() {
     assert_eq!(output.status.code(), Some(1), "duplicates found should exit with code 1");
     let stderr = String::from_utf8_lossy(&output.stderr);
     assert!(
-        stderr.contains("Duplicate entries: 9"),
-        "stderr should contain 'Duplicate entries: 9', got: {:?}",
+        stderr.contains("Duplicate entries: 9 (4 groups)"),
+        "stderr should contain 'Duplicate entries: 9 (4 groups)', got: {:?}",
         stderr
     );
 }

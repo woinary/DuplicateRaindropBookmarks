@@ -53,7 +53,7 @@ $ ./target/release/dup-raindrop export.csv
 
 stderr:
 ```
-Duplicate entries: 3
+Duplicate entries: 3 (2 groups)
 ```
 
 stdout:
