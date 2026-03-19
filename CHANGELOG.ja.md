@@ -1,5 +1,13 @@
 # 更新履歴
 
+## [未リリース]
+
+## [v0.2.0] - 2026-03-19
+
+### 追加
+- exit codeの使い分け: 0=重複なし、1=重複あり、2=エラー ([#2](https://github.com/woinary/DuplicateRaindropBookmarks/issues/2))
+- stderr出力に重複グループ数を追加: `Duplicate entries: N (M groups)` ([#1](https://github.com/woinary/DuplicateRaindropBookmarks/issues/1))
+
 ## [v0.1.0] - 2026-03-18
 
 ### 追加

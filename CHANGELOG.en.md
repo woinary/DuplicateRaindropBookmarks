@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+## [v0.2.0] - 2026-03-19
+
+### Added
+- Exit code differentiation: 0 = no duplicates, 1 = duplicates found, 2 = error ([#2](https://github.com/woinary/DuplicateRaindropBookmarks/issues/2))
+- Show duplicate group count in stderr output: `Duplicate entries: N (M groups)` ([#1](https://github.com/woinary/DuplicateRaindropBookmarks/issues/1))
+
 ## [v0.1.0] - 2026-03-18
 
 ### Added
