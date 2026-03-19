@@ -117,7 +117,7 @@ design.ja.md の対応箇所は正確に記述されている。
 
 - **URL 正規化の導入**: 末尾スラッシュ除去、スキーム統一（http/https）、クエリパラメータの正規化など。false positive のリスクと引き換えに検出率向上
 - **出力フォーマットの選択**: `--format json` や `--format table` のような出力形式の切り替え
-- **重複グループ数の表示**: 現在はのべ件数のみ。`Duplicate entries: 9 (4 groups)` のようにグループ数も表示すると視認性向上 → [#1](https://github.com/woinary/DuplicateRaindropBookmarks/issues/1) で管理
-- **exit code の使い分け**: 重複あり=1、なし=0 とすることでシェルスクリプトから結果を判定しやすくなる → [#2](https://github.com/woinary/DuplicateRaindropBookmarks/issues/2) で管理
+- **重複グループ数の表示**: ~~現在はのべ件数のみ。`Duplicate entries: 9 (4 groups)` のようにグループ数も表示すると視認性向上~~ → [#1](https://github.com/woinary/DuplicateRaindropBookmarks/issues/1) で対処済み（2026-03-19）
+- **exit code の使い分け**: ~~重複あり=1、なし=0 とすることでシェルスクリプトから結果を判定しやすくなる~~ → [#2](https://github.com/woinary/DuplicateRaindropBookmarks/issues/2) で対処済み（2026-03-18）
 
-**対処状況 (2026-03-18)**: URL正規化・出力フォーマットは将来検討のまま。重複グループ数表示・exit codeはGitHub Issueに起票
+**対処状況 (2026-03-19)**: URL正規化・出力フォーマットは将来検討のまま。重複グループ数表示・exit codeは実装完了

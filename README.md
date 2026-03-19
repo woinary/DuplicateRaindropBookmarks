@@ -73,6 +73,20 @@ $ ./target/release/dup-raindrop export.csv
 No duplicate URLs found.
 ```
 
+### Exit Codes
+
+| Exit Code | Meaning |
+|-----------|---------|
+| `0` | No duplicates found |
+| `1` | Duplicates found |
+| `2` | Error (invalid file, wrong format, etc.) |
+
+This makes it easy to use in shell scripts:
+
+```bash
+dup-raindrop export.csv && echo "No duplicates found"
+```
+
 ## Input CSV Format
 
 This tool expects the standard Raindrop.io export format:

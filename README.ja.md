@@ -73,6 +73,20 @@ $ ./target/release/dup-raindrop export.csv
 No duplicate URLs found.
 ```
 
+### exit code
+
+| exit code | 意味 |
+|-----------|------|
+| `0` | 重複なし |
+| `1` | 重複あり |
+| `2` | エラー（ファイル不正・フォーマット不一致など）|
+
+シェルスクリプトから結果を判定できます:
+
+```bash
+dup-raindrop export.csv && echo "No duplicates found"
+```
+
 ## 入力 CSV フォーマット
 
 Raindrop.io の標準エクスポート形式を想定しています。
